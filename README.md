@@ -10,6 +10,9 @@ The output depends on the device:
 
 It works alongside the Enhancement Patch (`wc3en.dll`), which patches none of the same addresses.
 
+![Wing Commander 3 Hangar Bay](https://wcmods.com/media/images/wc3_hangar.png)
+
+
 ## Install
 Copy `build/winmm.dll` and `wc3w_ffb.ini` next to `WC3W.EXE`. Under Wine/Proton/Lutris, add the
 DLL override `winmm=n,b`. On Windows nothing else is needed.
