@@ -10,7 +10,7 @@ The output depends on the device:
 
 It works alongside the Enhancement Patch (`wc3en.dll`), which patches none of the same addresses.
 
-![Wing Commander 3 Hangar Bay]([https://wcmods.com/media/images/wc3_hangar.png])
+![Wing Commander 3 Hangar Bay](https://wcmods.com/media/images/wc3_hangar.png)
 
 
 ## Install
