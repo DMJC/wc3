@@ -45,3 +45,12 @@ jobs:
             build/ffb_test.exe
             build/release-windows-x86.zip
           generate_release_notes: true
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-binaries
+          path: |
+            build/winmm.dll
+            build/ffb_test.exe
+            build/release-windows-x86.zip
