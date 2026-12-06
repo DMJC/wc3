@@ -1,40 +1,47 @@
-name: Build and Release Windows Binary
+name: Build and Release Windows Binaries
 
 on:
   push:
     tags:
-      - 'v*' # Triggers on any tag starting with 'v' (e.g., v1.0.0)
+      - 'v*' # Triggers whenever you push a tag like v1.0.0
+  workflow_dispatch: # Allows manual triggering from the GitHub Actions tab
 
 permissions:
   contents: write # Required to create releases and upload assets
 
 jobs:
   build-windows:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ---------------------------------------------------------
-      # REPLACE THIS SECTION WITH YOUR LANGUAGE'S BUILD STEPS
-      # ---------------------------------------------------------
-      - name: Build Binary
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Zig
+        uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.13.0 # Or 'latest' / 'master' depending on your needs
+
+      - name: Run build script
         run: |
-          # Examples (uncomment/modify for your language):
-          # Go:     go build -o my-app-windows.exe .
-          # Rust:   cargo build --release && copy target\release\my-app.exe my-app-windows.exe
-          # Python: pip install pyinstaller && pyinstaller --onefile --name my-app-windows app.py
-          # C/C++:  g++ main.cpp -o my-app-windows.exe
-          echo "Compile your binary here"
+          chmod +x build.sh
+          ./build.sh
 
-      # Optional: Zip the binary (recommended if your app needs extra DLLs/assets)
-      - name: Package Binary
-        run: Compress-Archive -Path my-app-windows.exe -DestinationPath my-app-windows-x64.zip
+      - name: Package release archive (Optional)
+        run: |
+          zip -j build/release-windows-x86.zip build/winmm.dll build/ffb_test.exe
 
-      - name: Upload to GitHub Release
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            winmm.dll
-            wc3ffb.zip
+            build/winmm.dll
+            build/ffb_test.exe
+            build/release-windows-x86.zip
+          generate_release_notes: true
